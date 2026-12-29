@@ -1,0 +1,262 @@
+{
+  "version": "1.0",
+  "datasets": {
+    "DS_SOURCE_CUSTOMERS": {
+      "engine": "mysql",
+      "database": "insurance_source",
+      "schema": "insurance_source",
+      "table": "customer_source",
+      "columns": [
+        "customer_id",
+        "full_name",
+        "email"
+      ],
+      "types": {
+        "customer_id": "int",
+        "full_name": "str",
+        "email": "str"
+      },
+      "key": "customer_id"
+    },
+    "DS_STG_CUSTOMERS": {
+      "engine": "sqlserver",
+      "database": "insurance_core",
+      "schema": "stg",
+      "table": "customers",
+      "columns": [
+        "customer_id",
+        "full_name",
+        "email"
+      ],
+      "types": {
+        "customer_id": "int",
+        "full_name": "str",
+        "email": "str"
+      },
+      "key": "customer_id"
+    },
+    "DS_CORE_CUSTOMERS": {
+      "engine": "sqlserver",
+      "database": "insurance_core",
+      "schema": "dbo",
+      "table": "customers",
+      "columns": [
+        "customer_id",
+        "full_name",
+        "email"
+      ],
+      "types": {
+        "customer_id": "int",
+        "full_name": "str",
+        "email": "str"
+      },
+      "key": "customer_id"
+    },
+    "DS_SOURCE_POLICIES": {
+      "engine": "postgresql",
+      "database": "insurance_partner",
+      "schema": "public",
+      "table": "policy_source",
+      "columns": [
+        "policy_id",
+        "customer_id",
+        "policy_type",
+        "premium_cents"
+      ],
+      "types": {
+        "policy_id": "int",
+        "customer_id": "int",
+        "policy_type": "str",
+        "premium_cents": "int"
+      },
+      "key": "policy_id"
+    },
+    "DS_STG_POLICIES": {
+      "engine": "sqlserver",
+      "database": "insurance_core",
+      "schema": "stg",
+      "table": "policies",
+      "columns": [
+        "policy_id",
+        "customer_id",
+        "policy_type",
+        "premium_cents"
+      ],
+      "types": {
+        "policy_id": "int",
+        "customer_id": "int",
+        "policy_type": "str",
+        "premium_cents": "int"
+      },
+      "key": "policy_id"
+    },
+    "DS_CORE_POLICIES": {
+      "engine": "sqlserver",
+      "database": "insurance_core",
+      "schema": "dbo",
+      "table": "policies",
+      "columns": [
+        "policy_id",
+        "customer_id",
+        "policy_type",
+        "premium_cents"
+      ],
+      "types": {
+        "policy_id": "int",
+        "customer_id": "int",
+        "policy_type": "str",
+        "premium_cents": "int"
+      },
+      "key": "policy_id"
+    },
+    "DS_SOURCE_CLAIMS": {
+      "engine": "postgresql",
+      "database": "insurance_partner",
+      "schema": "public",
+      "table": "claim_source",
+      "columns": [
+        "claim_id",
+        "policy_id",
+        "claim_amount_cents",
+        "claim_status"
+      ],
+      "types": {
+        "claim_id": "int",
+        "policy_id": "int",
+        "claim_amount_cents": "int",
+        "claim_status": "str"
+      },
+      "key": "claim_id"
+    },
+    "DS_STG_CLAIMS": {
+      "engine": "sqlserver",
+      "database": "insurance_core",
+      "schema": "stg",
+      "table": "claims",
+      "columns": [
+        "claim_id",
+        "policy_id",
+        "claim_amount_cents",
+        "claim_status"
+      ],
+      "types": {
+        "claim_id": "int",
+        "policy_id": "int",
+        "claim_amount_cents": "int",
+        "claim_status": "str"
+      },
+      "key": "claim_id"
+    },
+    "DS_CORE_CLAIMS": {
+      "engine": "sqlserver",
+      "database": "insurance_core",
+      "schema": "dbo",
+      "table": "claims",
+      "columns": [
+        "claim_id",
+        "policy_id",
+        "claim_amount_cents",
+        "claim_status"
+      ],
+      "types": {
+        "claim_id": "int",
+        "policy_id": "int",
+        "claim_amount_cents": "int",
+        "claim_status": "str"
+      },
+      "key": "claim_id"
+    },
+    "DS_SOURCE_PAYMENTS": {
+      "engine": "mysql",
+      "database": "insurance_source",
+      "schema": "insurance_source",
+      "table": "payment_source",
+      "columns": [
+        "payment_id",
+        "policy_id",
+        "payment_amount_cents"
+      ],
+      "types": {
+        "payment_id": "int",
+        "policy_id": "int",
+        "payment_amount_cents": "int"
+      },
+      "key": "payment_id"
+    },
+    "DS_STG_PAYMENTS": {
+      "engine": "sqlserver",
+      "database": "insurance_core",
+      "schema": "stg",
+      "table": "payments",
+      "columns": [
+        "payment_id",
+        "policy_id",
+        "payment_amount_cents"
+      ],
+      "types": {
+        "payment_id": "int",
+        "policy_id": "int",
+        "payment_amount_cents": "int"
+      },
+      "key": "payment_id"
+    },
+    "DS_CORE_PAYMENTS": {
+      "engine": "sqlserver",
+      "database": "insurance_core",
+      "schema": "dbo",
+      "table": "payments",
+      "columns": [
+        "payment_id",
+        "policy_id",
+        "payment_amount_cents"
+      ],
+      "types": {
+        "payment_id": "int",
+        "policy_id": "int",
+        "payment_amount_cents": "int"
+      },
+      "key": "payment_id"
+    },
+    "DS_MART_CUSTOMER_SUMMARY": {
+      "engine": "sqlserver",
+      "database": "insurance_core",
+      "schema": "mart",
+      "table": "customer_summary",
+      "columns": [
+        "customer_id",
+        "policy_count",
+        "claim_amount_cents",
+        "payment_amount_cents"
+      ],
+      "types": {
+        "customer_id": "int",
+        "policy_count": "int",
+        "claim_amount_cents": "int",
+        "payment_amount_cents": "int"
+      },
+      "key": "customer_id"
+    }
+  },
+  "entities": {
+    "customers": {
+      "source": "DS_SOURCE_CUSTOMERS",
+      "stage": "DS_STG_CUSTOMERS",
+      "core": "DS_CORE_CUSTOMERS"
+    },
+    "policies": {
+      "source": "DS_SOURCE_POLICIES",
+      "stage": "DS_STG_POLICIES",
+      "core": "DS_CORE_POLICIES"
+    },
+    "claims": {
+      "source": "DS_SOURCE_CLAIMS",
+      "stage": "DS_STG_CLAIMS",
+      "core": "DS_CORE_CLAIMS"
+    },
+    "payments": {
+      "source": "DS_SOURCE_PAYMENTS",
+      "stage": "DS_STG_PAYMENTS",
+      "core": "DS_CORE_PAYMENTS"
+    }
+  }
+}
